@@ -1,14 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { app, type Coffee } from '../app.ts'
-
-// app.request() ส่ง Request เข้า app โดยตรง ไม่ต้องเปิด server จริง
-function sendJson(method: string, path: string, body: unknown) {
-  return app.request(path, {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-}
+import { app } from '../app.ts'
 
 describe('GET /api/coffees', () => {
   it('แสดงเมนูทั้งหมด', async () => {
